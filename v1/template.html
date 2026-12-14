@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PanelTrace | Inspection report</title>
+<style>
+*{box-sizing:border-box} body{background:#101921;color:#f3f7fa;margin:4vw auto;max-width:1080px;padding:0 20px;font:16px/1.5 system-ui}small,b{color:#7beaca;letter-spacing:.1em}h1{font-size:clamp(38px,6vw,66px);letter-spacing:-.05em;margin:4px 0}p,footer{color:#bacbd7}table{width:100%;border-collapse:collapse;margin:28px 0}td,th{text-align:right;padding:10px 6px;border-bottom:1px solid #374856}td:first-child,th:first-child{text-align:left}tr:last-child td{color:#7beaca;font-weight:600}
+button{background:#223342;border:1px solid #405568;color:white;padding:10px 16px;font:inherit;border-radius:6px;cursor:pointer;margin:4px}button[aria-pressed=true]{color:#09261e;background:#7beaca}
+section{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}img{width:100%;display:block;margin-top:8px;border-radius:6px}footer{margin-top:26px;font-size:14px} @media(max-width:600px){section{grid-template-columns:auto}table{font-size:12px}button{padding:6px}}
+</style>
+<small>COMPUTER VISION &nbsp; / &nbsp; SYNTHETIC BENCHMARK</small><h1>PanelTrace</h1>
+<p>Can an inspection system distinguish a scratch from a shift in camera position? Compare three methods across 60 simulated panel pairs with rotation, translation, zoom, exposure changes and noise.</p>
+<table><thead><tr><th>Method</th><th>Pixel F1</th><th>False positive pixels</th><th>Clean panels flagged</th></tr></thead><tbody></tbody></table>
+<h2>Inspect a sample</h2><nav></nav><p id="info"></p><section></section>
+<footer>Red marks show flagged pixels or the known defect on the reference panel. F1 pools all pixels across 20 scratches, 20 spots and 20 clean cases. Each method uses the same threshold and component filter. Samples are the first three seeds. No field validation.</footer>
+<script>
+const [metrics,samples]=DATA_HERE;
+const q=s=>document.querySelector(s);
+Object.values(metrics).forEach((m,i)=>q('tbody').insertAdjacentHTML('beforeend','<tr><td>'+['Direct subtraction','Alignment only','Alignment + exposure correction'][i]+'</td><td>'+m.f1.toFixed(4)+'</td><td>'+m.fp.toLocaleString('en-US')+'</td><td>'+m.clean_alerts+' / 20</td></tr>'));
+function show(i){
+const s=samples[i];
+document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+q('#info').textContent='Seed '+s.seed+'  /  '+s.inliers+' matching features accepted  /  '+(100*s.overlap).toFixed(1)+'% overlap  /  '+s.aligned_fp+' false positive pixels';
+q('section').replaceChildren();
+[0,1,2,5,3,4].forEach(k=>{let d=document.createElement('div'),img=new Image();
+d.textContent=img.alt=['Reference panel','Inspection photo','Direct subtraction','Final prediction','Known defect','Aligned and corrected'][k];
+img.src='data:image/png;base64,'+s.images[k];d.append(img);q('section').append(d)})
+}
+samples.forEach((s,i)=>{const b=document.createElement('button');b.textContent=['Scratch','Spot','Clean'][i];b.onclick=()=>show(i);q('nav').append(b)});show(0);
+</script></html>
