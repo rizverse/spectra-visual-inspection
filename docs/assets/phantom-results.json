@@ -1,0 +1,30 @@
+[
+  {
+    "angle": 0,
+    "n": 8,
+    "rejected": 0,
+    "median_before_px": 0.0,
+    "median_after_px": 0.0
+  },
+  {
+    "angle": 5,
+    "n": 8,
+    "rejected": 0,
+    "median_before_px": 8.957310199737549,
+    "median_after_px": 0.00594315305352211
+  },
+  {
+    "angle": 10,
+    "n": 8,
+    "rejected": 0,
+    "median_before_px": 10.057751178741455,
+    "median_after_px": 0.006593168713152409
+  },
+  {
+    "angle": 15,
+    "n": 8,
+    "rejected": 0,
+    "median_before_px": 11.611766338348389,
+    "median_after_px": 0.004608789691701531
+  }
+]
