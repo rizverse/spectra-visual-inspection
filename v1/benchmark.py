@@ -4,7 +4,10 @@ import json
 from pathlib import Path
 import cv2 as cv
 import numpy as np
-from panel import inspect, segment, overlay, align
+if __package__:
+    from .panel import inspect, segment, overlay, align
+else:
+    from panel import inspect, segment, overlay, align
 
 
 def scene(seed):
